@@ -1,0 +1,60 @@
+{
+  "name": "fidget-pet",
+  "displayName": "Fidget Pet",
+  "description": "A cute, funny, super-light stress-relief companion for VS Code. Poke it, pet it, feed it, pop bubbles. Runs locally even over Remote-SSH.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "keywords": ["pet", "companion", "fidget", "stress", "fun", "relax", "mascot"],
+  "extensionKind": ["ui"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "fidgetPet", "title": "Fidget Pet", "icon": "media/icon.svg" }
+      ],
+      "panel": [
+        { "id": "fidgetPetPanel", "title": "Fidget Pet", "icon": "media/icon.svg" }
+      ]
+    },
+    "views": {
+      "fidgetPet": [
+        { "type": "webview", "id": "fidgetPet.view", "name": "Companion" }
+      ],
+      "fidgetPetPanel": [
+        { "type": "webview", "id": "fidgetPet.panel", "name": "Companion" }
+      ]
+    },
+    "commands": [
+      { "command": "fidgetPet.focus", "title": "Fidget Pet: Show Companion" },
+      { "command": "fidgetPet.openInEditor", "title": "Fidget Pet: Open in Editor Tab" },
+      { "command": "fidgetPet.poke", "title": "Fidget Pet: Poke!" },
+      { "command": "fidgetPet.treat", "title": "Fidget Pet: Give a Snack" },
+      { "command": "fidgetPet.randomize", "title": "Fidget Pet: Surprise Me (Random Look)" }
+    ],
+    "configuration": {
+      "title": "Fidget Pet",
+      "properties": {
+        "fidgetPet.name": { "type": "string", "default": "Mochi", "maxLength": 20, "description": "Your companion's name." },
+        "fidgetPet.species": { "type": "string", "default": "blob", "enum": ["blob", "cat", "bunny", "ghost", "frog"], "description": "What kind of creature it is." },
+        "fidgetPet.color": { "type": "string", "default": "#ff9eb5", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Body color as #rrggbb." },
+        "fidgetPet.accessory": { "type": "string", "default": "none", "enum": ["none", "party", "crown", "bow", "glasses", "shades", "headphones", "flower", "sprout"], "description": "Worn accessory." },
+        "fidgetPet.eyeStyle": { "type": "string", "default": "round", "enum": ["round", "sparkle", "sleepy", "googly"], "description": "Eye style." },
+        "fidgetPet.personality": { "type": "string", "default": "sweet", "enum": ["sweet", "sassy", "chaotic"], "description": "Controls what it says." },
+        "fidgetPet.chattiness": { "type": "string", "default": "normal", "enum": ["quiet", "normal", "chatty"], "description": "How often it comments on what you are doing." },
+        "fidgetPet.size": { "type": "string", "default": "medium", "enum": ["small", "medium", "large"], "description": "Pet size." },
+        "fidgetPet.sound": { "type": "boolean", "default": false, "description": "Tiny blip sounds on interactions." },
+        "fidgetPet.reactToCoding": { "type": "boolean", "default": true, "description": "React to saving, typing streaks, errors, tasks and debugging." },
+        "fidgetPet.reducedMotion": { "type": "boolean", "default": false, "description": "Calmer animations (also follows your OS setting)." },
+        "fidgetPet.breakReminderMinutes": { "type": "number", "default": 45, "minimum": 0, "maximum": 240, "description": "Gentle stretch/water reminder interval in minutes. 0 disables." }
+      }
+    }
+  }
+}
